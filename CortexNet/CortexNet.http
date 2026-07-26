@@ -1,0 +1,6 @@
+@CortexNet_HostAddress = http://localhost:5269
+
+GET {{CortexNet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
