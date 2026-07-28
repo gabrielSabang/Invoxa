@@ -25,34 +25,18 @@ export function AuthProvider({ children }) {
     return () => subscription.unsubscribe()
   }, [])
 
-  const signUp = async (email, password, username) => {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username }
-      }
+  const syncUserProfile = async (userData) => {
+    const { data: { session } } = await supabase.auth.getSession()
+    const response = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/users/sync`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${session?.access_token}`,
+      },
+      body: JSON.stringify(userData),
     })
-    if (error) throw error
-
-    if (data.user) {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/users/sync`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          supabaseUid: data.user.id,
-          username,
-          displayName: username,
-          email: data.user.email,
-          avatarUrl: null
-        })
-      })
-      if (!response.ok) {
-        console.error('Failed to sync user profile')
-      }
-    }
-
-    return data
+    if (!response.ok) throw new Error('Failed to sync user profile')
+    return response.json()
   }
 
   const signIn = async (email, password) => {
@@ -70,7 +54,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signUp, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, session, loading, signIn, signOut, syncUserProfile }}>
       {children}
     </AuthContext.Provider>
   )
