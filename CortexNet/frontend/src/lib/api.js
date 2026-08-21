@@ -1,17 +1,11 @@
+import { supabase } from './supabase'
+
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
 async function getAuthHeaders() {
-  const stored = localStorage.getItem('cortexnet-auth')
-  if (!stored) return {}
-
-  try {
-    const { data } = JSON.parse(stored)
-    const session = data?.session
-    if (session?.access_token) {
-      return { Authorization: `Bearer ${session.access_token}` }
-    }
-  } catch {
-    return {}
+  const { data, error } = await supabase.auth.getSession()
+  if (!error && data.session?.access_token) {
+    return { Authorization: `Bearer ${data.session.access_token}` }
   }
   return {}
 }

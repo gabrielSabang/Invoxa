@@ -42,7 +42,10 @@ export function LoginForm({ className, ...props }) {
       toast.success('Welcome back!')
       navigate('/dashboard')
     } catch (error) {
-      toast.error(error.message || 'Invalid email or password')
+      const message = error.code === 'invalid_credentials'
+        ? 'Invalid email or password. If this is a new account, confirm your email first.'
+        : error.message || 'Unable to sign in'
+      toast.error(message)
     } finally {
       setLoading(false)
     }

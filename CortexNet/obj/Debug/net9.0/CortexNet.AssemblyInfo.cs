@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CortexNet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2305910fc16d4be36e86786e35fe4384b2a60552")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af753d5bc8937545bfdd2122566cb2ef7a1372e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("CortexNet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CortexNet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

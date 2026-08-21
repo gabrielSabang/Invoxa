@@ -41,10 +41,20 @@ export function AuthProvider({ children }) {
 
   const signIn = async (email, password) => {
     const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
+      email: email.trim().toLowerCase(),
+      password,
     })
-    if (error) throw error
+    if (error) {
+      console.error('Supabase sign-in failed', error, {
+        message: error.message,
+        status: error.status,
+        code: error.code,
+      })
+      const authError = new Error(error.message || 'Unable to sign in. Check your email and password.')
+      authError.code = error.code
+      authError.status = error.status
+      throw authError
+    }
     return data
   }
 
@@ -53,8 +63,16 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }
 
+  const resetPassword = async (email) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: `${window.location.origin}/login` },
+    )
+    if (error) throw error
+  }
+
   return (
-    <AuthContext.Provider value={{ user, session, loading, signIn, signOut, syncUserProfile }}>
+    <AuthContext.Provider value={{ user, session, loading, signIn, signOut, resetPassword, syncUserProfile }}>
       {children}
     </AuthContext.Provider>
   )

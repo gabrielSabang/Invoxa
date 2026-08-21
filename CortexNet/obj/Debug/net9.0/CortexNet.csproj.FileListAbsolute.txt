@@ -153,3 +153,6 @@
 /Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/obj/Debug/net9.0/CortexNet.pdb
 /Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/obj/Debug/net9.0/CortexNet.genruntimeconfig.cache
 /Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/obj/Debug/net9.0/ref/CortexNet.dll
+/Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/bin/Debug/net9.0/frontend/components.json
+/Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/bin/Debug/net9.0/frontend/jsconfig.json
+/Users/gabrielsabang/RiderProjects/ChatApp/CortexNet/obj/Debug/net9.0/CortexNet.sourcelink.json

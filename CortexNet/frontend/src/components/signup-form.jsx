@@ -31,8 +31,16 @@ export function SignupForm({ ...props }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (!name || !email || !password || !confirmPassword) {
+    const normalizedName = name.trim()
+    const normalizedEmail = email.trim().toLowerCase()
+
+    if (!normalizedName || !normalizedEmail || !password || !confirmPassword) {
       toast.error('Please fill in all fields')
+      return
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+      toast.error('Enter a valid email address')
       return
     }
 
@@ -49,19 +57,42 @@ export function SignupForm({ ...props }) {
     setLoading(true)
     try {
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: normalizedEmail,
         password,
         options: {
-          data: { username: name }
+          emailRedirectTo: `${window.location.origin}/login`,
+          data: {
+            username: normalizedName,
+            userName: normalizedName,
+            display_name: normalizedName,
+          }
         }
       })
 
-      if (error) throw error
+      if (error) {
+        console.error('Supabase sign-up failed', error, {
+          message: error.message,
+          status: error.status,
+          code: error.code,
+        })
+        const authError = new Error(error.message || 'Unable to create account')
+        authError.code = error.code
+        authError.status = error.status
+        throw authError
+      }
 
-      toast.success('Account created! Check your email for verification.')
-      navigate('/login')
+      if (data.session) {
+        toast.success('Account created!')
+        navigate('/profile-setup')
+      } else {
+        toast.success('Account created! Check your email for verification.')
+        navigate('/login')
+      }
     } catch (error) {
-      toast.error(error.message || 'Failed to create account')
+      const message = error.code === 'email_exists'
+        ? 'An account with this email already exists. Try signing in or resetting your password.'
+        : error.message || 'Failed to create account'
+      toast.error(message)
     } finally {
       setLoading(false)
     }
